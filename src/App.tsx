@@ -587,7 +587,7 @@ export default function App() {
             title={UI_TEXT.sections.certs.title[lang]}
             sub={UI_TEXT.sections.certs.sub[lang]}
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CERTIFICATES.map((cert) => (
               <SpotlightCard
                 key={cert.id}
@@ -601,19 +601,46 @@ export default function App() {
                     setSelectedCert(cert);
                   }
                 }}
-                className="group cursor-pointer p-4"
+                className="group flex cursor-pointer flex-col justify-between p-4"
               >
-                <div className="relative mb-3.5 flex h-28 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-gradient-to-br from-white/[0.04] to-black/50">
-                  <Award className="h-8 w-8 text-slate-300 transition-transform duration-300 group-hover:scale-110 group-hover:text-white" />
-                  <span className="font-mono-tech absolute bottom-2 right-2 rounded border border-white/10 bg-black/55 px-2 py-0.5 text-[9.5px] text-slate-400">
-                    {cert.date[lang]}
+                <div>
+                  <div className="relative mb-3.5 flex h-32 items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-gradient-to-br from-white/[0.04] to-black/50">
+                    {cert.image ? (
+                      <img
+                        src={cert.image}
+                        alt={cert.title[lang]}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center gap-1.5 px-3 text-center">
+                        <Award className="h-8 w-8 text-slate-300 transition-transform duration-300 group-hover:scale-110 group-hover:text-white" />
+                        <span className="font-mono-tech text-[9.5px] uppercase tracking-wider text-slate-400">
+                          {cert.credentialId}
+                        </span>
+                      </div>
+                    )}
+                    {cert.verifyUrl && (
+                      <span className="font-mono-tech absolute left-2 top-2 rounded border border-emerald-400/40 bg-emerald-950/80 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300 backdrop-blur-sm">
+                        VERIFIED
+                      </span>
+                    )}
+                    <span className="font-mono-tech absolute bottom-2 right-2 rounded border border-white/10 bg-black/70 px-2 py-0.5 text-[9.5px] text-slate-200 backdrop-blur-sm">
+                      {cert.date[lang]}
+                    </span>
+                  </div>
+                  <span className={`font-mono-tech inline-flex rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ${ACCENT_BADGE[cert.accent]}`}>
+                    {cert.issuer}
                   </span>
+                  <h3 className="mt-2 text-sm font-bold leading-snug text-white">
+                    {cert.title[lang]}
+                  </h3>
                 </div>
-                <span className={`font-mono-tech inline-flex rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ${ACCENT_BADGE[cert.accent]}`}>
-                  {cert.issuer}
-                </span>
-                <h3 className="mt-2 text-sm font-bold text-white">{cert.title[lang]}</h3>
-                <p className="mt-1 text-[11.5px] text-slate-400">{cert.type[lang]}</p>
+                <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                  <span className="truncate">{cert.type[lang]}</span>
+                  {cert.verifyUrl && (
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 transition group-hover:text-white" />
+                  )}
+                </div>
               </SpotlightCard>
             ))}
           </div>

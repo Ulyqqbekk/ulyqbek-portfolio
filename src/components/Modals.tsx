@@ -297,23 +297,41 @@ export function CertificateModal({
         className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#0a0d13] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative flex h-44 items-center justify-center border-b border-white/10 bg-gradient-to-br from-[#0f172a] via-[#0a0d13] to-[#05070b] p-6">
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-slate-300 hover:text-white"
-            aria-label="Close"
-          >
-            <X className="h-4 w-4" />
-          </button>
-          <div className="text-center">
-            <Award className="mx-auto h-10 w-10 text-sky-300" />
-            <div className="font-mono-tech mt-2 text-[10px] uppercase tracking-[0.22em] text-slate-400">
-              {item.issuer}
-            </div>
-            <div className="font-display mt-1 text-lg font-bold text-white">{item.title[lang]}</div>
+        {item.image ? (
+          <div className="relative border-b border-white/10 bg-black/60">
+            <button
+              type="button"
+              onClick={onClose}
+              className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/65 text-slate-200 backdrop-blur-sm hover:text-white"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <img
+              src={item.image}
+              alt={item.title[lang]}
+              className="max-h-72 w-full object-contain"
+            />
           </div>
-        </div>
+        ) : (
+          <div className="relative flex h-44 items-center justify-center border-b border-white/10 bg-gradient-to-br from-[#0f172a] via-[#0a0d13] to-[#05070b] p-6">
+            <button
+              type="button"
+              onClick={onClose}
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-slate-300 hover:text-white"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <div className="text-center">
+              <Award className="mx-auto h-10 w-10 text-sky-300" />
+              <div className="font-mono-tech mt-2 text-[10px] uppercase tracking-[0.22em] text-slate-400">
+                {item.issuer}
+              </div>
+              <div className="font-display mt-1 text-lg font-bold text-white">{item.title[lang]}</div>
+            </div>
+          </div>
+        )}
         <div className="p-6">
           <p className="text-xs leading-relaxed text-slate-300">{item.details[lang]}</p>
           <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
@@ -545,10 +563,11 @@ export function HrBriefModal({
             </ul>
             <p className="mt-2 text-[11px] text-slate-500">
               {lang === 'ru'
-                ? `Сертификаты: ${CERTIFICATES.length} готовых слотов под ваши документы.`
+                ? `Сертификаты (${CERTIFICATES.length}): `
                 : lang === 'kz'
-                  ? `Сертификаттар: құжаттарыңызға арналған ${CERTIFICATES.length} дайын слот.`
-                  : `Certificates: ${CERTIFICATES.length} template slots ready to populate.`}
+                  ? `Сертификаттар (${CERTIFICATES.length}): `
+                  : `Certificates (${CERTIFICATES.length}): `}
+              {CERTIFICATES.slice(0, 4).map((c) => c.title.en).join(', ')}...
             </p>
           </div>
         </div>
