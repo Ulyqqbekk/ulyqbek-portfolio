@@ -391,6 +391,58 @@ export const DECK_MODES: Record<'defense' | 'automation' | 'offense', DeckModeDa
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
+    id: 'isv-central-asia',
+    company: 'ISV Central Asia',
+    monogram: 'ISV',
+    accent: 'defense',
+    current: true,
+    meta: {
+      ru: 'Полный день · Астана, Казахстан',
+      en: 'Full-time · Astana, Kazakhstan',
+      kz: 'Толық жұмыс күні · Астана, Қазақстан',
+    },
+    summary: {
+      ru: 'Эксплуатация и развитие решений информационной безопасности, мониторинг событий в SIEM, корреляция инцидентов и автоматизация процессов SOC.',
+      en: 'Operating and improving cybersecurity platforms, SIEM monitoring and correlation engineering, and SOC workflow automation.',
+      kz: 'Ақпараттық қауіпсіздік шешімдерін пайдалану мен дамыту, SIEM мониторингі, инциденттерді корреляциялау және SOC процестерін автоматтандыру.',
+    },
+    roles: [
+      {
+        title: {
+          ru: 'Engineer Cybersecurity',
+          en: 'Engineer Cybersecurity',
+          kz: 'Engineer Cybersecurity',
+        },
+        period: {
+          ru: 'Октябрь 2026 – н.в.',
+          en: 'Oct 2026 – Present',
+          kz: 'Қазан 2026 – қазір',
+        },
+        bullets: {
+          ru: [
+            'Поддержка и тюнинг распределённой инфраструктуры Splunk Enterprise Security (Heavy Forwarders, кластер индексаторов, маршрутизация логов).',
+            'Разработка и оптимизация корреляционных правил по MITRE ATT&CK, снижение ложных срабатываний и нагрузки на планировщик.',
+            'Интеграция и автоматизация процессов триажа и реагирования (n8n, RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS).',
+            'Контроль покрытия источниками логов (Linux, Kubernetes, Cloud Audit, FortiGate, Teleport) и аудит безопасности инфраструктуры.',
+          ],
+          en: [
+            'Operating and tuning distributed Splunk Enterprise Security infrastructure (Heavy Forwarders, indexer cluster, contour log routing).',
+            'Developing and optimizing MITRE ATT&CK correlation rules, reducing false positives and scheduler overhead.',
+            'Automating alert triage and incident response workflows (n8n, RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS).',
+            'Monitoring log-source coverage across Linux, Kubernetes, Cloud Audit, FortiGate, and Teleport environments.',
+          ],
+          kz: [
+            'Таратылған Splunk Enterprise Security инфрақұрылымын қолдау және баптау (Heavy Forwarders, индексатор кластері, лог маршруттау).',
+            'MITRE ATT&CK бойынша корреляция ережелерін әзірлеу және оңтайландыру, False Positive пен жүктемені азайту.',
+            'Триаж бен инциденттерге әрекет ету процестерін автоматтандыру (n8n, RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS).',
+            'Linux, Kubernetes, Cloud Audit, FortiGate және Teleport лог көздерінің қамтылуын бақылау.',
+          ],
+        },
+      },
+    ],
+    stack: ['Splunk ES', 'ESCU', 'SPL', 'n8n', 'DFIR-IRIS', 'FortiGate', 'Kubernetes', 'Teleport'],
+  },
+  {
     id: 'enterprise-soc',
     company: 'Enterprise Multi-Contour SOC', // <- замените на название компании (или оставьте под NDA)
     monogram: 'ES',
