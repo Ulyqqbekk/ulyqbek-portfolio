@@ -47,8 +47,8 @@ export const PROFILE = {
     kz: 'Астана, Қазақстан',
   },
   timezone: 'Asia/Almaty', // UTC+5 (Astana)
-  email: 'ulyqbek.sec@example.com', // <- замените на свой реальный email
-  telegram: '@ulyqbek_sec', // <- замените на свой реальный @username
+  email: 'ulykbek060706@gmail.com',
+  telegram: '@uula72',
   cvFiles: {
     ru: '/cv/Ulyqbek_Ozganbai_CV_RU.pdf',
     en: '/cv/Ulyqbek_Ozganbai_CV_EN.pdf',
@@ -114,14 +114,14 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'telegram',
     label: 'Telegram',
-    handle: '@ulyqbek_sec',
-    url: 'https://t.me/ulyqbek_sec',
+    handle: '@uula72',
+    url: 'https://t.me/uula72',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'in/ulyqbek-ozganbai',
-    url: 'https://www.linkedin.com/',
+    handle: 'in/ozganbai-ulyqbek-3238b029b',
+    url: 'https://www.linkedin.com/in/ozganbai-ulyqbek-3238b029b/',
   },
   {
     id: 'github',
@@ -138,8 +138,8 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'email',
     label: 'Email',
-    handle: 'ulyqbek.sec@example.com',
-    url: 'mailto:ulyqbek.sec@example.com',
+    handle: 'ulykbek060706@gmail.com',
+    url: 'mailto:ulykbek060706@gmail.com',
   },
 ];
 
