@@ -61,16 +61,16 @@ export const PROFILE = {
   },
   aboutCols: {
     ru: [
-      'Специализируюсь на практической эксплуатации и развитии SOC: от сбора и маршрутизации логов (Heavy Forwarders, rsyslog, Cloud Audit, Kubernetes, FortiGate, Teleport) до расследования инцидентов и тюнинга Enterprise Security.',
-      'Умею соединять классическую защиту с автоматизацией — связываю SIEM, n8n, брокеры очередей, векторные базы (RAG для базы False Positive) и DFIR-IRIS, параллельно развивая практические навыки в offensive-лабораториях и анализе уязвимостей.',
+      'Работаю инженером по кибербезопасности (Engineer Cybersecurity): выстраиваю и поддерживаю защищённую инфраструктуру, настраиваю мониторинг и обнаружение угроз, провожу расследование инцидентов и снижаю реальные риски для корпоративных и облачных систем.',
+      'Сочетаю инженерную защиту с автоматизацией — связываю SIEM, n8n, очереди, RAG-базу False Positive и DFIR-IRIS, чтобы команда быстрее реагировала на реальные угрозы, параллельно развиваясь в анализе уязвимостей и offensive-лабораториях.',
     ],
     en: [
-      'I specialize in hands-on SOC engineering and operations: from log onboarding and resilient routing (Heavy Forwarders, rsyslog, Cloud Audit, Kubernetes, FortiGate, Teleport) to incident triage and Enterprise Security performance tuning.',
-      'I bridge defensive operations with automation — connecting SIEM, n8n, message queues, RAG knowledge bases for false-positive memory, and DFIR-IRIS, while continuously practicing vulnerability assessment and offensive labs.',
+      'I work as a Cybersecurity Engineer: building and securing enterprise and cloud infrastructure, designing threat monitoring and detection logic, investigating security incidents, and reducing real-world operational risk.',
+      'I combine defensive engineering with automation — integrating SIEM, n8n, message queues, RAG false-positive memory, and DFIR-IRIS to speed up response, while growing in vulnerability assessment and offensive labs.',
     ],
     kz: [
-      'Практикалық SOC инженериясы мен эксплуатациясына маманданамын: логтарды жинау мен маршруттаудан бастап (Heavy Forwarders, rsyslog, Cloud Audit, Kubernetes, FortiGate, Teleport) инциденттерді тергеу мен Enterprise Security баптауына дейін.',
-      'Қорғаныс операцияларын автоматизациямен ұштастырамын — SIEM, n8n, кезек брокерлері, False Positive жадына арналған RAG базалары және DFIR-IRIS жүйелерін біріктіріп, осалдықтарды талдау мен offensive-зертханаларда тәжірибе жинаймын.',
+      'Киберқауіпсіздік инженері (Engineer Cybersecurity) болып жұмыс істеймін: корпоративтік және бұлтты инфрақұрылымды қорғаймын, қауіп-қатерді бақылау мен анықтау жүйелерін дамытамын, инциденттерді тергеп, нақты тәуекелдерді азайтамын.',
+      'Инженерлік қорғанысты автоматизациямен ұштастырамын — SIEM, n8n, кезектер, RAG False Positive жады және DFIR-IRIS жүйелерін байланыстыра отырып, осалдықтарды талдау мен offensive-зертханаларда тәжірибе жинаймын.',
     ],
   },
 };
