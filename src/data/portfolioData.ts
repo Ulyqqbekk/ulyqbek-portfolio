@@ -62,15 +62,15 @@ export const PROFILE = {
   aboutCols: {
     ru: [
       'Работаю инженером по кибербезопасности (Engineer Cybersecurity): выстраиваю и поддерживаю защищённую инфраструктуру, настраиваю мониторинг и обнаружение угроз, провожу расследование инцидентов и снижаю реальные риски для корпоративных и облачных систем.',
-      'Сочетаю инженерную защиту с автоматизацией — связываю SIEM, n8n, очереди, RAG-базу False Positive и DFIR-IRIS, чтобы команда быстрее реагировала на реальные угрозы, параллельно развиваясь в анализе уязвимостей и offensive-лабораториях.',
+      'Сочетаю инженерную защиту с автоматизацией — связываю SIEM, очереди, RAG-базу False Positive и DFIR-IRIS, чтобы команда быстрее реагировала на реальные угрозы, параллельно развиваясь в анализе уязвимостей и offensive-лабораториях.',
     ],
     en: [
       'I work as a Cybersecurity Engineer: building and securing enterprise and cloud infrastructure, designing threat monitoring and detection logic, investigating security incidents, and reducing real-world operational risk.',
-      'I combine defensive engineering with automation — integrating SIEM, n8n, message queues, RAG false-positive memory, and DFIR-IRIS to speed up response, while growing in vulnerability assessment and offensive labs.',
+      'I combine defensive engineering with automation — integrating SIEM, message queues, RAG false-positive memory, and DFIR-IRIS to speed up response, while growing in vulnerability assessment and offensive labs.',
     ],
     kz: [
       'Киберқауіпсіздік инженері (Engineer Cybersecurity) болып жұмыс істеймін: корпоративтік және бұлтты инфрақұрылымды қорғаймын, қауіп-қатерді бақылау мен анықтау жүйелерін дамытамын, инциденттерді тергеп, нақты тәуекелдерді азайтамын.',
-      'Инженерлік қорғанысты автоматизациямен ұштастырамын — SIEM, n8n, кезектер, RAG False Positive жады және DFIR-IRIS жүйелерін байланыстыра отырып, осалдықтарды талдау мен offensive-зертханаларда тәжірибе жинаймын.',
+      'Инженерлік қорғанысты автоматизациямен ұштастырамын — SIEM, кезектер, RAG False Positive жады және DFIR-IRIS жүйелерін байланыстыра отырып, осалдықтарды талдау мен offensive-зертханаларда тәжірибе жинаймын.',
     ],
   },
 };
@@ -262,7 +262,7 @@ export const DECK_MODES: Record<'defense' | 'automation' | 'offense', DeckModeDa
           en: 'Burst buffering for High/Critical alerts',
           kz: 'High/Critical алерттерін буферлеу',
         },
-        tags: ['n8n', 'AMQP', 'Redis'],
+        tags: ['Webhook', 'AMQP', 'Redis'],
         status: 'STREAMING',
       },
       {
@@ -299,7 +299,7 @@ export const DECK_MODES: Record<'defense' | 'automation' | 'offense', DeckModeDa
       },
     ],
     terminalLines: [
-      '[n8n] webhook received: rule="Privilege Escalation"',
+      '[soar] webhook received: rule="Privilege Escalation"',
       '[redis] dedup_key=sha256(host+user+rule) -> NEW',
       '[qdrant] top_match=0.21 (no known FP pattern)',
       '[triage] verdict=INVESTIGATE | confidence=88%',
@@ -422,25 +422,25 @@ export const EXPERIENCE: ExperienceItem[] = [
           ru: [
             'Поддержка и тюнинг распределённой инфраструктуры Splunk Enterprise Security (Heavy Forwarders, кластер индексаторов, маршрутизация логов).',
             'Разработка и оптимизация корреляционных правил по MITRE ATT&CK, снижение ложных срабатываний и нагрузки на планировщик.',
-            'Интеграция и автоматизация процессов триажа и реагирования (n8n, RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS).',
+            'Интеграция и автоматизация процессов триажа и реагирования (RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS, Python).',
             'Контроль покрытия источниками логов (Linux, Kubernetes, Cloud Audit, FortiGate, Teleport) и аудит безопасности инфраструктуры.',
           ],
           en: [
             'Operating and tuning distributed Splunk Enterprise Security infrastructure (Heavy Forwarders, indexer cluster, contour log routing).',
             'Developing and optimizing MITRE ATT&CK correlation rules, reducing false positives and scheduler overhead.',
-            'Automating alert triage and incident response workflows (n8n, RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS).',
+            'Automating alert triage and incident response workflows (RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS, Python).',
             'Monitoring log-source coverage across Linux, Kubernetes, Cloud Audit, FortiGate, and Teleport environments.',
           ],
           kz: [
             'Таратылған Splunk Enterprise Security инфрақұрылымын қолдау және баптау (Heavy Forwarders, индексатор кластері, лог маршруттау).',
             'MITRE ATT&CK бойынша корреляция ережелерін әзірлеу және оңтайландыру, False Positive пен жүктемені азайту.',
-            'Триаж бен инциденттерге әрекет ету процестерін автоматтандыру (n8n, RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS).',
+            'Триаж бен инциденттерге әрекет ету процестерін автоматтандыру (RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS, Python).',
             'Linux, Kubernetes, Cloud Audit, FortiGate және Teleport лог көздерінің қамтылуын бақылау.',
           ],
         },
       },
     ],
-    stack: ['Splunk ES', 'ESCU', 'SPL', 'n8n', 'DFIR-IRIS', 'FortiGate', 'Kubernetes', 'Teleport'],
+    stack: ['Splunk ES', 'ESCU', 'SPL', 'Python', 'DFIR-IRIS', 'FortiGate', 'Kubernetes', 'Teleport'],
   },
   {
     id: 'enterprise-soc',
@@ -524,24 +524,24 @@ export const EXPERIENCE: ExperienceItem[] = [
         },
         bullets: {
           ru: [
-            'Сборка конвейера Splunk Webhook → RabbitMQ → n8n → Redis (dedup) → Qdrant (RAG) → LLM triage → DFIR-IRIS / Telegram.',
+            'Сборка конвейера Splunk Webhook → RabbitMQ → Orchestrator → Redis (dedup) → Qdrant (RAG) → LLM triage → DFIR-IRIS / Telegram.',
             'Стандартизация карточек инцидентов и заметок в DFIR-IRIS, разделение по клиентам и массовая синхронизация закрытых False Positive.',
             'Интеграция проверок контекста (сетевые интерфейсы периметра, авторизованные админы, критичность СУБД/K8s) для снижения ошибочных эскалаций.',
           ],
           en: [
-            'Assembled an event pipeline: Splunk Webhook → RabbitMQ → n8n → Redis deduplication → Qdrant RAG → LLM triage → DFIR-IRIS / Telegram.',
+            'Assembled an event pipeline: Splunk Webhook → RabbitMQ → Orchestrator → Redis deduplication → Qdrant RAG → LLM triage → DFIR-IRIS / Telegram.',
             'Standardized alert notes, client separation, and bulk False Positive synchronization scripts in DFIR-IRIS.',
             'Embedded context enrichment (perimeter gateway IPs, authorized admin baselines, DB/K8s criticality) to prevent noisy escalations.',
           ],
           kz: [
-            'Splunk Webhook → RabbitMQ → n8n → Redis (dedup) → Qdrant (RAG) → LLM triage → DFIR-IRIS / Telegram конвейерін құру.',
+            'Splunk Webhook → RabbitMQ → Orchestrator → Redis (dedup) → Qdrant (RAG) → LLM triage → DFIR-IRIS / Telegram конвейерін құру.',
             'DFIR-IRIS жүйесіндегі карточкалар мен жазбаларды стандарттау, клиенттер бойынша бөлу және False Positive синхрондауы.',
             'Қате эскалацияларды азайту үшін контекстпен байыту логикасын енгізу.',
           ],
         },
       },
     ],
-    stack: ['n8n', 'RabbitMQ', 'Redis', 'Qdrant RAG', 'DFIR-IRIS', 'Python', 'REST API', 'Docker'],
+    stack: ['SOAR Workflows', 'RabbitMQ', 'Redis', 'Qdrant RAG', 'DFIR-IRIS', 'Python', 'REST API', 'Docker'],
   },
   {
     id: 'sts-kz',
@@ -710,13 +710,13 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Built an event-driven workflow using RabbitMQ burst buffering, Redis TTL deduplication, Qdrant RAG similarity lookup over closed FPs, LLM enrichment, and automated DFIR-IRIS + Telegram delivery.',
       kz: 'RabbitMQ, Redis TTL дедупликация, Qdrant RAG (тарихи FP базасы), LLM байыту және DFIR-IRIS / Telegram интеграциясы бар пайплайн жасалды.',
     },
-    architecture: ['SIEM Webhook', 'RabbitMQ', 'n8n Orchestrator', 'Redis Dedup', 'Qdrant RAG + LLM', 'DFIR-IRIS'],
+    architecture: ['SIEM Webhook', 'RabbitMQ', 'SOAR Orchestrator', 'Redis Dedup', 'Qdrant RAG + LLM', 'DFIR-IRIS'],
     metrics: [
       { value: '<30s', label: { ru: 'обогащение алерта', en: 'alert enrichment', kz: 'алерт байыту уақыты' } },
       { value: 'RAG', label: { ru: 'память проверенных FP', en: 'verified FP memory', kz: 'FP векторлық жады' } },
       { value: '100%', label: { ru: 'единый шаблон IRIS', en: 'unified IRIS schema', kz: 'бірыңғай IRIS шаблоны' } },
     ],
-    stack: ['n8n', 'RabbitMQ', 'Redis', 'Qdrant', 'DFIR-IRIS', 'Python'],
+    stack: ['SOAR', 'RabbitMQ', 'Redis', 'Qdrant', 'DFIR-IRIS', 'Python'],
   },
   {
     id: 'identity-correlation',
@@ -826,7 +826,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     },
     accent: 'automation',
     items: [
-      { name: 'n8n Workflows', level: 90, note: 'Webhooks, API, Logic' },
+      { name: 'SOAR & Webhooks', level: 88, note: 'API, Playbooks, Automation' },
       { name: 'RabbitMQ & Redis', level: 82, note: 'Queues, Deduplication' },
       { name: 'Qdrant RAG / LLM', level: 80, note: 'FP Memory & Triage' },
       { name: 'DFIR-IRIS', level: 88, note: 'Cases, IOCs, Automation' },
