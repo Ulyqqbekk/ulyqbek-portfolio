@@ -3,6 +3,7 @@ import {
   Check,
   Code2,
   Copy,
+  FileCode2,
   ShieldAlert,
   ShieldCheck,
   Sliders,
@@ -18,7 +19,89 @@ interface SecurityToolkitProps {
   onNotify: (msg: string) => void;
 }
 
-type ToolTab = 'ioc' | 'spl' | 'triage';
+type ToolTab = 'ioc' | 'spl' | 'wazuh' | 'triage';
+
+interface WazuhPreset {
+  id: string;
+  label: string;
+  ruleId: string;
+  level: string;
+  ifSid: string;
+  group: string;
+  mitreId: string;
+  match: string;
+  field: string;
+  frequency: string;
+  timeframe: string;
+  description: string;
+}
+
+const WAZUH_PRESETS: WazuhPreset[] = [
+  {
+    id: 'ssh-brute',
+    label: 'SSH Brute-Force',
+    ruleId: '100101',
+    level: '10',
+    ifSid: '5710',
+    group: 'custom,authentication_failures,ssh,',
+    mitreId: 'T1110',
+    match: '',
+    field: '',
+    frequency: '8',
+    timeframe: '60',
+    description: 'Multiple SSH failed login attempts from the same source IP',
+  },
+  {
+    id: 'sudo-privesc',
+    label: 'Sudo / Account Change',
+    ruleId: '100102',
+    level: '8',
+    ifSid: '5402',
+    group: 'custom,privilege_escalation,linux,',
+    mitreId: 'T1548.003',
+    match: 'usermod|visudo|passwd|su ',
+    field: '',
+    frequency: '',
+    timeframe: '',
+    description: 'Sensitive privilege escalation or account modification via sudo',
+  },
+  {
+    id: 'web-scan',
+    label: 'Web Scanner Spike',
+    ruleId: '100103',
+    level: '9',
+    ifSid: '31101',
+    group: 'custom,web,attack,',
+    mitreId: 'T1595',
+    match: '',
+    field: '',
+    frequency: '12',
+    timeframe: '30',
+    description: 'Repeated HTTP 4xx errors indicating web scanning or probing',
+  },
+  {
+    id: 'fim-critical',
+    label: 'FIM Critical Path',
+    ruleId: '100104',
+    level: '7',
+    ifSid: '550',
+    group: 'custom,syscheck,fim,',
+    mitreId: 'T1565',
+    match: '/etc/ssh/sshd_config|/etc/sudoers',
+    field: 'file',
+    frequency: '',
+    timeframe: '',
+    description: 'Integrity modification detected in critical Linux auth config',
+  },
+];
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 const DEFAULT_IOC_SAMPLE =
   '203.0.113.42, 10.20.4.15\nhttps://login-verify.example.invalid/auth\nsuspicious-c2.example.invalid\nCVE-2024-3094\n44d88612fea8a8f36de82e1278abb02f';
@@ -77,6 +160,46 @@ export function SecurityToolkit({ lang, onNotify }: SecurityToolkitProps) {
     'ext-untrusted',
     'no-pam',
   ]);
+  const [wazuhRule, setWazuhRule] = useState<WazuhPreset>(WAZUH_PRESETS[0]);
+
+  const wazuhXml = useMemo(() => {
+    const r = wazuhRule;
+    const isCorr = Boolean(r.frequency.trim() && r.timeframe.trim());
+    const attrs = [
+      `id="${escapeXml(r.ruleId || '100100')}"`,
+      `level="${escapeXml(r.level || '7')}"`,
+      isCorr ? `frequency="${escapeXml(r.frequency)}"` : '',
+      isCorr ? `timeframe="${escapeXml(r.timeframe)}"` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    const lines: string[] = [];
+    lines.push(`<group name="${escapeXml(r.group || 'custom,')}">`);
+    lines.push(`  <rule ${attrs}>`);
+    if (isCorr) {
+      lines.push(`    <if_matched_sid>${escapeXml(r.ifSid || '5710')}</if_matched_sid>`);
+      lines.push('    <same_source_ip />');
+    } else if (r.ifSid.trim()) {
+      lines.push(`    <if_sid>${escapeXml(r.ifSid.trim())}</if_sid>`);
+    }
+    if (r.match.trim()) {
+      if (r.field.trim()) {
+        lines.push(`    <field name="${escapeXml(r.field.trim())}" type="pcre2">${escapeXml(r.match.trim())}</field>`);
+      } else {
+        lines.push(`    <match type="pcre2">${escapeXml(r.match.trim())}</match>`);
+      }
+    }
+    lines.push(`    <description>${escapeXml(r.description || 'Custom Wazuh detection rule')}</description>`);
+    if (r.mitreId.trim()) {
+      lines.push('    <mitre>');
+      lines.push(`      <id>${escapeXml(r.mitreId.trim().toUpperCase())}</id>`);
+      lines.push('    </mitre>');
+    }
+    lines.push('  </rule>');
+    lines.push('</group>');
+    return lines.join('\n');
+  }, [wazuhRule]);
 
   const parsedIocs = useMemo(() => analyzeIocInput(iocText), [iocText]);
   const pivotSpl = useMemo(() => buildSplPivotQuery(parsedIocs), [parsedIocs]);
@@ -166,6 +289,11 @@ export function SecurityToolkit({ lang, onNotify }: SecurityToolkitProps) {
       id: 'spl',
       label: '/spl-library',
       icon: Code2,
+    },
+    {
+      id: 'wazuh',
+      label: '/wazuh-rule',
+      icon: FileCode2,
     },
     {
       id: 'triage',
@@ -377,7 +505,164 @@ export function SecurityToolkit({ lang, onNotify }: SecurityToolkitProps) {
         </div>
       )}
 
-      {/* Tab 3: Alert Triage Risk Matrix */}
+      {/* Tab 3: Wazuh local_rules.xml Generator */}
+      {tab === 'wazuh' && (
+        <div className="grid gap-5 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-5">
+            <div className="flex flex-wrap gap-1.5">
+              {WAZUH_PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setWazuhRule(p)}
+                  className={`font-mono-tech rounded-lg border px-2.5 py-1 text-[10.5px] font-semibold transition ${
+                    wazuhRule.id === p.id
+                      ? 'border-sky-400/50 bg-sky-500/15 text-sky-200'
+                      : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-white'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">RULE ID</span>
+                <input
+                  value={wazuhRule.ruleId}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, ruleId: e.target.value })}
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+              <label className="block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">LEVEL (0-15)</span>
+                <input
+                  value={wazuhRule.level}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, level: e.target.value })}
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+              <label className="block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">IF_SID</span>
+                <input
+                  value={wazuhRule.ifSid}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, ifSid: e.target.value })}
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">MITRE ID</span>
+                <input
+                  value={wazuhRule.mitreId}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, mitreId: e.target.value })}
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+              <label className="block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">FREQ</span>
+                <input
+                  value={wazuhRule.frequency}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, frequency: e.target.value })}
+                  placeholder="opt"
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+              <label className="block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">TIME (s)</span>
+                <input
+                  value={wazuhRule.timeframe}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, timeframe: e.target.value })}
+                  placeholder="opt"
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">FIELD</span>
+                <input
+                  value={wazuhRule.field}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, field: e.target.value })}
+                  placeholder="opt (e.g. file)"
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+              <label className="col-span-2 block">
+                <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">MATCH (PCRE2)</span>
+                <input
+                  value={wazuhRule.match}
+                  onChange={(e) => setWazuhRule({ ...wazuhRule, match: e.target.value })}
+                  placeholder="regex pattern"
+                  className="font-mono-tech w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+                />
+              </label>
+            </div>
+
+            <label className="block">
+              <span className="font-mono-tech mb-1 block text-[10px] text-slate-400">DESCRIPTION</span>
+              <input
+                value={wazuhRule.description}
+                onChange={(e) => setWazuhRule({ ...wazuhRule, description: e.target.value })}
+                className="w-full rounded-lg border border-white/12 bg-[#05070b] px-2.5 py-1.5 text-xs text-white outline-none focus:border-sky-400/50"
+              />
+            </label>
+          </div>
+
+          <div className="flex flex-col justify-between gap-3 lg:col-span-7">
+            <div className="rounded-xl border border-white/10 bg-[#05070b] p-4">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-sky-300">
+                  /var/ossec/etc/rules/local_rules.xml
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyText('wazuh-xml', wazuhXml)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-slate-200"
+                >
+                  {copiedId === 'wazuh-xml' ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  {UI_TEXT.common.copy[lang]} XML
+                </button>
+              </div>
+              <pre className="font-mono-tech whitespace-pre-wrap break-words rounded-lg border border-white/8 bg-black/50 p-3.5 text-[11.5px] leading-relaxed text-sky-200">
+                {wazuhXml}
+              </pre>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-[#05070b] p-3">
+              <div className="mb-1 flex items-center justify-between">
+                <span className="font-mono-tech text-[10px] text-emerald-300">
+                  {lang === 'ru'
+                    ? 'Команда проверки правила'
+                    : lang === 'kz'
+                      ? 'Ережені тексеру командасы'
+                      : 'Validate Rule Command'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyText('wazuh-test', '/var/ossec/bin/wazuh-logtest')}
+                  className="font-mono-tech text-[10px] text-slate-400 hover:text-white"
+                >
+                  {UI_TEXT.common.copy[lang]}
+                </button>
+              </div>
+              <code className="font-mono-tech text-xs text-slate-200">
+                /var/ossec/bin/wazuh-logtest
+              </code>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 4: Alert Triage Risk Matrix */}
       {tab === 'triage' && (
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="space-y-2 lg:col-span-7">
