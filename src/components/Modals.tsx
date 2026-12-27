@@ -6,6 +6,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  GraduationCap,
   Printer,
   Shield,
   X,
@@ -373,6 +374,98 @@ export function CertificateModal({
   );
 }
 
+/* --------------------- Education Modal --------------------- */
+export function EducationModal({
+  open,
+  lang,
+  onClose,
+}: {
+  open: boolean;
+  lang: Lang;
+  onClose: () => void;
+}) {
+  useEscClose(open, onClose);
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        className="w-full max-w-xl rounded-2xl border border-white/15 bg-[#0a0d13] p-6 shadow-2xl sm:p-7"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/12 text-sky-300">
+              <GraduationCap className="h-6 w-6" />
+            </div>
+            <div>
+              <h3 className="font-display text-xl font-bold text-white">{EDUCATION.school}</h3>
+              <p className="text-xs text-slate-400">
+                {EDUCATION.degree[lang]} · {EDUCATION.location[lang]}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.1] hover:text-white"
+            aria-label="Close"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-white/10 bg-black/45 p-3">
+            <div className="font-mono-tech text-[10px] text-slate-500">
+              {lang === 'ru' ? 'ПЕРИОД' : lang === 'kz' ? 'КЕЗЕҢ' : 'YEARS'}
+            </div>
+            <div className="mt-0.5 text-sm font-bold text-white">{EDUCATION.year}</div>
+          </div>
+          <div className="rounded-xl border border-sky-400/30 bg-sky-500/10 p-3">
+            <div className="font-mono-tech text-[10px] text-sky-300">GPA</div>
+            <div className="mt-0.5 text-sm font-bold text-white">{EDUCATION.gpa}</div>
+          </div>
+          <div className="col-span-2 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3 sm:col-span-1">
+            <div className="font-mono-tech text-[10px] text-emerald-300">
+              {lang === 'ru' ? 'ЗВАНИЕ' : lang === 'kz' ? 'АТАҚ' : 'RANK'}
+            </div>
+            <div className="mt-0.5 text-xs font-bold text-white">
+              {lang === 'ru' ? 'Мл. сержант' : lang === 'kz' ? 'Кіші сержант' : 'Junior Sergeant'}
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-4 text-sm leading-relaxed text-slate-300">{EDUCATION.summary[lang]}</p>
+
+        <ul className="mt-4 space-y-2 rounded-xl border border-white/8 bg-white/[0.02] p-4 text-xs leading-relaxed text-slate-300">
+          {EDUCATION.highlights[lang].map((h) => (
+            <li key={h} className="flex gap-2.5">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex justify-end border-t border-white/10 pt-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg bg-white px-4 py-2 text-xs font-bold text-slate-950 hover:bg-slate-200"
+          >
+            {UI_TEXT.common.close[lang]}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* --------------------- Light ATS HR 10-Second Brief Modal --------------------- */
 export function HrBriefModal({
   open,
@@ -502,7 +595,7 @@ export function HrBriefModal({
               {lang === 'ru' ? 'Образование' : lang === 'kz' ? 'Білім' : 'Education'}
             </div>
             <div className="mt-1 text-xs font-semibold text-slate-900">
-              {EDUCATION.school} · {EDUCATION.year}
+              {EDUCATION.school} · {EDUCATION.year} · GPA {EDUCATION.gpa}
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">

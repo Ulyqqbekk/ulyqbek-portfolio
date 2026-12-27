@@ -650,11 +650,47 @@ export const EXPERIENCE: ExperienceItem[] = [
 export const EDUCATION = {
   school: 'Astana IT University',
   degree: {
-    ru: 'Кибербезопасность · Бакалавр · Военная кафедра: мл. сержант',
-    en: 'Cybersecurity · Bachelor’s Degree · Military Dept: Junior Sergeant',
-    kz: 'Киберқауіпсіздік · Бакалавр · Әскери кафедра: кіші сержант',
+    ru: 'Кибербезопасность · Бакалавр',
+    en: 'Cybersecurity · Bachelor’s Degree',
+    kz: 'Киберқауіпсіздік · Бакалавр',
   },
   year: '2023 – 2026',
+  gpa: '3.12 / 4.00',
+  location: {
+    ru: 'Астана, Казахстан',
+    en: 'Astana, Kazakhstan',
+    kz: 'Астана, Қазақстан',
+  },
+  military: {
+    ru: 'Военная кафедра: мл. сержант',
+    en: 'Military Dept: Junior Sergeant',
+    kz: 'Әскери кафедра: кіші сержант',
+  },
+  summary: {
+    ru: 'Профильное образование в сфере кибербезопасности: защита сетей и инфраструктуры, SOC/SIEM-мониторинг, анализ логов и цифровая криминалистика.',
+    en: 'Dedicated cybersecurity degree focused on network & infrastructure security, SOC/SIEM monitoring, log analysis, and digital forensics.',
+    kz: 'Киберқауіпсіздік бағытындағы бейінді білім: желі мен инфрақұрылымды қорғау, SOC/SIEM мониторингі, лог талдау және цифрлық криминалистика.',
+  },
+  highlights: {
+    ru: [
+      'Сетевая безопасность и маршрутизация (курс Cisco CCNA SRWE на базе AITU).',
+      'SOC-процессы, работа с SIEM (Splunk / ELK Stack), анализ событий и реагирование на инциденты.',
+      'Окончил военную кафедру со званием «младший сержант» (дисциплина, ответственность, командная работа).',
+      'Исследовательская работа по применению AR и ML (LightGBM, 91.67% accuracy) в обучении компьютерным сетям.',
+    ],
+    en: [
+      'Network security and routing (Cisco CCNA SRWE completed through AITU).',
+      'SOC workflows, SIEM tooling (Splunk / ELK Stack), event analysis, and incident response.',
+      'Completed the Military Department training program with the rank of Junior Sergeant.',
+      'Applied research paper on AR and ML (LightGBM, 91.67% accuracy) in computer network education.',
+    ],
+    kz: [
+      'Желілік қауіпсіздік және маршруттау (AITU базасындағы Cisco CCNA SRWE).',
+      'SOC процестері, SIEM жүйелерімен жұмыс (Splunk / ELK Stack), оқиғаларды талдау және инцидентке әрекет ету.',
+      'Әскери кафедраны «кіші сержант» атағымен аяқтадым (тәртіп, жауапкершілік, командалық жұмыс).',
+      'Компьютерлік желілерді оқытуда AR мен ML (LightGBM, 91.67% дәлдік) қолдану бойынша ғылыми жұмыс.',
+    ],
+  },
   languages: [
     { code: 'KZ', level: { ru: 'Родной', en: 'Native', kz: 'Ана тілі' }, highlight: true },
     { code: 'RU', level: { ru: 'Свободный', en: 'Fluent', kz: 'Еркін' }, highlight: false },

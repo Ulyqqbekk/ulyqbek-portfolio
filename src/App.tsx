@@ -22,6 +22,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { Header } from './components/Header';
 import {
   CertificateModal,
+  EducationModal,
   ExperienceModal,
   HrBriefModal,
   ProjectModal,
@@ -103,6 +104,7 @@ export default function App() {
   const [selectedExp, setSelectedExp] = useState<ExperienceItem | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
+  const [eduOpen, setEduOpen] = useState(false);
   const [hrOpen, setHrOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cvDropdownOpen, setCvDropdownOpen] = useState(false);
@@ -389,19 +391,47 @@ export default function App() {
             title={UI_TEXT.sections.education.title[lang]}
           />
           <div className="grid gap-4 md:grid-cols-2">
-            <SpotlightCard accent="defense" className="flex items-center justify-between p-5 sm:p-6">
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/12 text-sky-300">
-                  <GraduationCap className="h-6 w-6" />
+            <SpotlightCard
+              accent="defense"
+              onClick={() => setEduOpen(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setEduOpen(true);
+                }
+              }}
+              className="group cursor-pointer p-5 sm:p-6"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/12 text-sky-300">
+                    <GraduationCap className="h-6 w-6" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-base font-bold text-white">
+                      {EDUCATION.school}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-slate-300">
+                      {EDUCATION.degree[lang]} ·{' '}
+                      <span className="font-mono-tech text-slate-400">{EDUCATION.year}</span>
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      <span className="font-mono-tech rounded-md border border-sky-400/35 bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-semibold text-sky-200">
+                        GPA {EDUCATION.gpa}
+                      </span>
+                      <span className="font-mono-tech rounded-md border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-200">
+                        {EDUCATION.military[lang]}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-display text-base font-bold text-white">{EDUCATION.school}</h3>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {EDUCATION.degree[lang]} · {EDUCATION.year}
-                  </p>
+                <div className="flex shrink-0 items-center gap-1 font-mono-tech text-[11px] text-slate-400 transition group-hover:text-white">
+                  <Plus className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{UI_TEXT.common.details[lang]}</span>
                 </div>
               </div>
-              <Plus className="h-4 w-4 text-slate-600" />
             </SpotlightCard>
 
             <SpotlightCard accent="automation" className="flex flex-wrap items-center gap-2.5 p-5 sm:p-6">
@@ -766,6 +796,7 @@ export default function App() {
       <ExperienceModal item={selectedExp} lang={lang} onClose={() => setSelectedExp(null)} />
       <ProjectModal item={selectedProject} lang={lang} onClose={() => setSelectedProject(null)} />
       <CertificateModal item={selectedCert} lang={lang} onClose={() => setSelectedCert(null)} />
+      <EducationModal open={eduOpen} lang={lang} onClose={() => setEduOpen(false)} />
       <HrBriefModal
         open={hrOpen}
         lang={lang}
