@@ -1237,21 +1237,12 @@ export const UI_TEXT = {
         kz: 'Жасырылған өндірістік және зертханалық кейстер. Схеманы көру үшін карточканы басыңыз.',
       },
     },
-    toolkit: {
-      idx: '05',
-      title: { ru: 'SECURITY TOOLKIT (LIVE)', en: 'SECURITY TOOLKIT (LIVE)', kz: 'SECURITY TOOLKIT (LIVE)' },
-      sub: {
-        ru: 'Интерактивные мини-инструменты прямо в браузере — 100% локально, без отправки данных в сеть.',
-        en: 'Interactive client-side utilities — 100% local in your browser, zero outbound requests.',
-        kz: 'Браузердегі интерактивті құралдар — 100% локалды, желіге дерек жібермейді.',
-      },
-    },
     skills: {
-      idx: '06',
+      idx: '05',
       title: { ru: 'МАТРИЦА НАВЫКОВ', en: 'SKILL MATRIX', kz: 'ДАҒДЫ МАТРИЦАСЫ' },
     },
     certs: {
-      idx: '07',
+      idx: '06',
       title: { ru: 'СЕРТИФИКАТЫ И СПЕЦИАЛИЗАЦИИ', en: 'CERTIFICATES & SPECIALIZATIONS', kz: 'СЕРТИФИКАТТАР МЕН МАМАНДАНУЛАР' },
       sub: {
         ru: '8 подтверждённых сертификатов и специализаций (Coursera, Cisco, IBM, Stanford, Academica). Нажмите на карточку для проверки ID и ссылки.',

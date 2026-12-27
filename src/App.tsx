@@ -16,7 +16,6 @@ import {
   Plus,
   Send,
   Shield,
-  Terminal,
 } from 'lucide-react';
 import { CommandPalette } from './components/CommandPalette';
 import { Header } from './components/Header';
@@ -28,7 +27,6 @@ import {
   ProjectModal,
 } from './components/Modals';
 import { PipelineDeck } from './components/PipelineDeck';
-import { SecurityToolkit } from './components/SecurityToolkit';
 import { SpotlightCard } from './components/SpotlightCard';
 import {
   CERTIFICATES,
@@ -142,7 +140,7 @@ export default function App() {
 
   // Active section scrollspy
   useEffect(() => {
-    const ids = ['hero', 'about', 'experience', 'education', 'projects', 'toolkit', 'skills', 'certs', 'contact'];
+    const ids = ['hero', 'about', 'experience', 'education', 'projects', 'skills', 'certs', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -252,11 +250,11 @@ export default function App() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#toolkit"
+                href="#contact"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.1]"
               >
-                <Terminal className="h-4 w-4 text-emerald-300" />
-                <span>{UI_TEXT.hero.ctaLab[lang]}</span>
+                <Mail className="h-4 w-4 text-emerald-300" />
+                <span>{UI_TEXT.nav.contact[lang]}</span>
               </a>
             </div>
 
@@ -567,17 +565,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ==================== 05 // INTERACTIVE SECURITY TOOLKIT ==================== */}
-        <section id="toolkit" className="scroll-mt-24 border-t border-white/8 py-16 sm:py-20">
-          <SectionHeading
-            idx={UI_TEXT.sections.toolkit.idx}
-            title={UI_TEXT.sections.toolkit.title[lang]}
-            sub={UI_TEXT.sections.toolkit.sub[lang]}
-          />
-          <SecurityToolkit lang={lang} onNotify={notify} />
-        </section>
-
-        {/* ==================== 06 // SKILL MATRIX ==================== */}
+        {/* ==================== 05 // SKILL MATRIX ==================== */}
         <section id="skills" className="scroll-mt-24 border-t border-white/8 py-16 sm:py-20">
           <SectionHeading
             idx={UI_TEXT.sections.skills.idx}

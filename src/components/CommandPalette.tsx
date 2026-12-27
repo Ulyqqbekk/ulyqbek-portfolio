@@ -62,7 +62,6 @@ export function CommandPalette({
       { id: 'copy-tg', group: 'Quick', label: `${UI_TEXT.contact.copyTg[lang]} (${PROFILE.telegram})`, icon: Copy, run: () => { onCopy(PROFILE.telegram, UI_TEXT.contact.copied[lang]); onClose(); } },
       { id: 'nav-exp', group: 'Navigate', label: UI_TEXT.nav.experience[lang], hint: '#experience', icon: ArrowRight, run: () => jump('#experience') },
       { id: 'nav-proj', group: 'Navigate', label: UI_TEXT.nav.projects[lang], hint: '#projects', icon: ArrowRight, run: () => jump('#projects') },
-      { id: 'nav-tool', group: 'Navigate', label: UI_TEXT.nav.toolkit[lang], hint: '#toolkit', icon: ArrowRight, run: () => jump('#toolkit') },
       { id: 'nav-skills', group: 'Navigate', label: UI_TEXT.nav.skills[lang], hint: '#skills', icon: ArrowRight, run: () => jump('#skills') },
       { id: 'nav-certs', group: 'Navigate', label: UI_TEXT.nav.certs[lang], hint: '#certs', icon: ArrowRight, run: () => jump('#certs') },
       { id: 'nav-contact', group: 'Navigate', label: UI_TEXT.nav.contact[lang], hint: '#contact', icon: ArrowRight, run: () => jump('#contact') },
