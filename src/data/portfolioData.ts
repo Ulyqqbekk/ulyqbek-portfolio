@@ -446,58 +446,6 @@ export const EXPERIENCE: ExperienceItem[] = [
     stack: ['Splunk ES', 'Wazuh', 'ESCU', 'SPL', 'Python', 'DFIR-IRIS', 'FortiGate', 'Kubernetes', 'Teleport'],
   },
   {
-    id: 'enterprise-soc',
-    company: 'Enterprise Multi-Contour SOC', // <- замените на название компании (или оставьте под NDA)
-    monogram: 'ES',
-    accent: 'defense',
-    current: true,
-    meta: {
-      ru: 'Полный день · Астана · Опыт под NDA',
-      en: 'Full-time · Astana · NDA-safe summary',
-      kz: 'Толық жұмыс күні · Астана · NDA аясында',
-    },
-    summary: {
-      ru: 'Построение, стабилизация и развитие распределённой инфраструктуры Splunk Enterprise Security и корреляционных правил для нескольких изолированных контуров.',
-      en: 'Designing, stabilizing, and scaling a distributed Splunk Enterprise Security stack and detection rules across multiple isolated security contours.',
-      kz: 'Бірнеше оқшауланған қауіпсіздік контуры үшін Splunk Enterprise Security инфрақұрылымын және корреляция ережелерін дамыту.',
-    },
-    roles: [
-      {
-        title: {
-          ru: 'SIEM / SOC Engineer',
-          en: 'SIEM / SOC Engineer',
-          kz: 'SIEM / SOC инженері',
-        },
-        period: {
-          ru: '2025 – н.в.',
-          en: '2025 – Present',
-          kz: '2025 – қазір',
-        },
-        bullets: {
-          ru: [
-            'Тюнинг Heavy Forwarders (autoBatch, autoLB, таймауты, swap/OOM защита) — устранение зависаний очередей и потерь событий при пиках 24/7.',
-            'Адаптация и аудит 1 000+ правил ESCU с маппингом на MITRE ATT&CK, чистка пустых Data Models и снижение нагрузки планировщика SH примерно на 35% (0 пропусков).',
-            'Разработка корреляций повышения привилегий с join по audit-сессиям Zero-Trust бастиона (привязка ОС-действий к реальному SSO-пользователю).',
-            'Настройка холодного S3-архива (NDJSON + GZIP, TLS CA) и сверка покрытия логами под нормативные требования (аудит молчащих источников и маршрутизации).',
-          ],
-          en: [
-            'Tuned Heavy Forwarders (autoBatch, autoLB, timeouts, swap/OOM protection) to eliminate queue stalls and ingestion drops under 24/7 load.',
-            'Curated and mapped 1,000+ ESCU rules to MITRE ATT&CK, disabled unused Data Model accelerations, cutting Search Head load by ~35% with 0 skipped searches.',
-            'Built identity-aware privilege escalation correlations joining Linux audit logs with Zero-Trust bastion sessions to attribute OS actions to real SSO users.',
-            'Configured immutable S3 cold archiving (NDJSON + GZIP, TLS CA) and ran compliance log-coverage reconciliations across dozens of asset classes.',
-          ],
-          kz: [
-            'Heavy Forwarder баптауы (autoBatch, autoLB, тайм-ауттар, swap/OOM қорғау) — 24/7 жүктемедегі кідірістер мен оқиға жоғалуын жою.',
-            '1 000+ ESCU ережесін MITRE ATT&CK бойынша бейімдеу, бос Data Model-дерді өшіру және SH жүктемесін ~35% азайту (0 skipped).',
-            'Linux audit логтарын Zero-Trust бастион сессияларымен біріктіріп, нақты SSO-пайдаланушыға байлайтын корреляция жасау.',
-            'S3 суық архивін баптау (NDJSON + GZIP, TLS CA) және нормативтік талаптарға сай лог қамтылуын тексеру.',
-          ],
-        },
-      },
-    ],
-    stack: ['Splunk ES', 'ESCU', 'SPL', 'Linux', 'FortiGate', 'Kubernetes', 'Teleport', 'S3 / Cloud'],
-  },
-  {
     id: 'autosoc-eng',
     company: 'Security Automation & SOAR Initiative',
     monogram: 'AS',
