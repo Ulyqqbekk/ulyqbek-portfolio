@@ -69,9 +69,9 @@ export function CommandPalette({
       { id: 'mode-def', group: 'Deck Mode', label: 'Blue Defense · SIEM & SOC', hint: 'Cyan', icon: ShieldCheck, run: () => { onModeChange('defense'); jump('#hero'); } },
       { id: 'mode-auto', group: 'Deck Mode', label: 'AutoSOC · SOAR & RAG', hint: 'Emerald', icon: Bot, run: () => { onModeChange('automation'); jump('#hero'); } },
       { id: 'mode-off', group: 'Deck Mode', label: 'Offense & Labs · Vuln Audit', hint: 'Crimson', icon: Crosshair, run: () => { onModeChange('offense'); jump('#hero'); } },
+      { id: 'lang-kz', group: 'Language', label: 'Қазақша (KZ)', icon: Globe, run: () => { onLangChange('kz'); onClose(); } },
       { id: 'lang-ru', group: 'Language', label: 'Русский (RU)', icon: Globe, run: () => { onLangChange('ru'); onClose(); } },
       { id: 'lang-en', group: 'Language', label: 'English (EN)', icon: Globe, run: () => { onLangChange('en'); onClose(); } },
-      { id: 'lang-kz', group: 'Language', label: 'Қазақша (KZ)', icon: Globe, run: () => { onLangChange('kz'); onClose(); } },
     ];
   }, [lang, onClose, onCopy, onLangChange, onModeChange, onOpenHr]);
 

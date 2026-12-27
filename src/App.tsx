@@ -98,7 +98,7 @@ function getAstanaTime(): string {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('ru');
+  const [lang, setLang] = useState<Lang>('kz');
   const [mode, setMode] = useState<DeckMode>('defense');
   const [activeSection, setActiveSection] = useState('hero');
   const [selectedExp, setSelectedExp] = useState<ExperienceItem | null>(null);
@@ -111,6 +111,11 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [astanaTime, setAstanaTime] = useState(getAstanaTime);
   const [copiedContact, setCopiedContact] = useState<'email' | 'tg' | null>(null);
+
+  // Sync <html lang> attribute with selected UI language
+  useEffect(() => {
+    document.documentElement.setAttribute('lang', lang === 'kz' ? 'kk' : lang);
+  }, [lang]);
 
   // Sync theme accent mode attribute on <html>
   useEffect(() => {
@@ -747,7 +752,7 @@ export default function App() {
                 className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-slate-950 transition hover:bg-slate-200"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>CV · RU / EN / KZ</span>
+                <span>CV · KZ / RU / EN</span>
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
 
@@ -758,9 +763,9 @@ export default function App() {
                   </div>
                   {(
                     [
+                      ['kz', 'Қазақша (KZ)'],
                       ['ru', 'Русский (RU)'],
                       ['en', 'English (EN)'],
-                      ['kz', 'Қазақша (KZ)'],
                     ] as [Lang, string][]
                   ).map(([code, label]) => (
                     <a

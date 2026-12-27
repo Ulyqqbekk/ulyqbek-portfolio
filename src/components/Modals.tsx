@@ -483,7 +483,7 @@ export function HrBriefModal({
   useEscClose(open, onClose);
   if (!open) return null;
 
-  const langs: Lang[] = ['ru', 'en', 'kz'];
+  const langs: Lang[] = ['kz', 'ru', 'en'];
 
   return (
     <div

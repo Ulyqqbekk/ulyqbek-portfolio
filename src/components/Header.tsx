@@ -36,7 +36,7 @@ export function Header({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const langs: Lang[] = ['ru', 'en', 'kz'];
+  const langs: Lang[] = ['kz', 'ru', 'en'];
 
   return (
     <header
