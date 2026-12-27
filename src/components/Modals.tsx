@@ -579,7 +579,7 @@ export function HrBriefModal({
               {lang === 'ru' ? 'Целевые роли' : lang === 'kz' ? 'Мақсатты рөлдер' : 'Target Roles'}
             </div>
             <div className="mt-1 text-xs font-semibold text-slate-900">
-              SIEM Engineer · SOC Analyst (L2) · Detection Engineer · SOAR / AutoSOC
+              Engineer Cybersecurity · SIEM Engineer · SOC Analyst (L1) · SOAR / AutoSOC
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
