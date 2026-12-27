@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #06070a;
+  --surface: rgba(12, 14, 20, 0.78);
+  --surface-strong: rgba(15, 18, 26, 0.94);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hover: rgba(255, 255, 255, 0.2);
+  --text: #f5f7fa;
+  --text-muted: #98a2b3;
+  --text-dim: #667085;
+
+  --accent-defense: #38bdf8;
+  --accent-auto: #10b981;
+  --accent-offense: #f43f5e;
+  --accent-active: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.16);
+}
+
+[data-mode="automation"] {
+  --accent-active: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.17);
+}
+
+[data-mode="offense"] {
+  --accent-active: #f43f5e;
+  --accent-glow: rgba(244, 63, 94, 0.17);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Architectural grid canvas */
+.cyber-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, black 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, black 38%, transparent 100%);
+}
+
+/* Ambient subtle vignette */
+.cyber-noise-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.06), transparent 36%),
+    radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.05), transparent 34%),
+    radial-gradient(circle at 50% 88%, rgba(244, 63, 94, 0.045), transparent 40%);
+}
+
+/* Dynamic CNC spotlight card */
+.cnc-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+  overflow: hidden;
+}
+
+.cnc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    var(--card-spotlight, rgba(56, 189, 248, 0.1)),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cnc-card:hover::before {
+  opacity: 1;
+}
+
+.cnc-card:hover {
+  border-color: var(--card-border-hover, rgba(255, 255, 255, 0.18));
+  box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.78);
+}
+
+.cnc-card-defense {
+  --card-spotlight: rgba(56, 189, 248, 0.13);
+  --card-border-hover: rgba(56, 189, 248, 0.38);
+}
+
+.cnc-card-auto {
+  --card-spotlight: rgba(16, 185, 129, 0.13);
+  --card-border-hover: rgba(16, 185, 129, 0.38);
+}
+
+.cnc-card-offense {
+  --card-spotlight: rgba(244, 63, 94, 0.13);
+  --card-border-hover: rgba(244, 63, 94, 0.38);
+}
+
+/* Status pulsing dot */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.status-dot {
+  animation: pulse-ring 2.2s infinite;
+}
+
+/* Live pipeline signal traveling dash */
+@keyframes stream-dash {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+.stream-line {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    var(--accent-active) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: stream-dash 2.4s linear infinite;
+}
+
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+.scanline-sweep {
+  animation: scanline 4.2s linear infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #06070a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Print styles for HR 10-Second Brief */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-modal {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .stream-line,
+  .float-soft,
+  .scanline-sweep {
+    animation: none !important;
+  }
+}
