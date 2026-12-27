@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e1420" />
+      <stop offset="100%" stop-color="#06070a" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="url(#ring)" stroke-width="2.2" />
+  <text
+    x="31"
+    y="41.5"
+    text-anchor="middle"
+    font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="-1"
+    fill="#f8fafc"
+  >UO</text>
+  <circle cx="51" cy="13" r="5" fill="#10b981" stroke="#06070a" stroke-width="2.5" />
+</svg>
