@@ -609,7 +609,7 @@ export default function App() {
                       <img
                         src={cert.image}
                         alt={cert.title[lang]}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex flex-col items-center gap-1.5 px-3 text-center">

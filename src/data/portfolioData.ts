@@ -22,9 +22,9 @@ export const PROFILE = {
   monogram: 'UO',
   domain: 'ulyqbek.sec',
   name: {
+    kz: 'Ұлықбек Озғанбай',
     ru: 'Улыкбек Озганбай',
     en: 'Ulyqbek Ozganbai',
-    kz: 'Ұлықбек Озғанбай',
   },
   role: {
     ru: 'SIEM Engineer · SOC Analyst · Security Automation',
@@ -829,6 +829,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: { ru: '4 сен 2026', en: 'Sep 4, 2026', kz: '4 қыр 2026' },
     credentialId: 'WY6CW937ZOO3',
     verifyUrl: 'https://coursera.org/verify/specialization/WY6CW937ZOO3',
+    image: '/certs/tools-security.jpg',
     accent: 'automation',
     details: {
       ru: '4 курса: Security Infrastructure Management, SOAR for Enterprise Security, Understanding ISO Security Standards for Your Organization, Linux for Security Experts.',
@@ -852,6 +853,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: { ru: '3 сен 2026', en: 'Sep 3, 2026', kz: '3 қыр 2026' },
     credentialId: 'NHHF6AC814U8',
     verifyUrl: 'https://coursera.org/verify/specialization/NHHF6AC814U8',
+    image: '/certs/cism-prep.jpg',
     accent: 'defense',
     details: {
       ru: '4 курса: Information Security Governance, Risk Management, Information Security Program Management, Information Security Incident Management.',
@@ -875,6 +877,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: { ru: '2 фев 2025', en: 'Feb 2, 2025', kz: '2 ақп 2025' },
     credentialId: 'F0JZEPB8Q31M',
     verifyUrl: 'https://coursera.org/verify/specialization/F0JZEPB8Q31M',
+    image: '/certs/advanced-netsec.jpg',
     accent: 'defense',
     details: {
       ru: '3 курса: Next-Generation Firewalls and Intrusion Prevention, Securing Cloud and Hybrid Networks, Advanced Threat Hunting and Incident Response.',
@@ -898,6 +901,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: { ru: '27 янв 2025', en: 'Jan 27, 2025', kz: '27 қаң 2025' },
     credentialId: '10YNL6N6SGPW',
     verifyUrl: 'https://coursera.org/verify/specialization/10YNL6N6SGPW',
+    image: '/certs/cisco-cyberops.jpg',
     accent: 'defense',
     details: {
       ru: '7 курсов: SOC, Endpoints & Systems, Network Security, Data Security, Threat Analysis, Threat Investigation, Threat Response.',
@@ -921,6 +925,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: { ru: '26 янв 2025', en: 'Jan 26, 2025', kz: '26 қаң 2025' },
     credentialId: '5JGWK7B7589G',
     verifyUrl: 'https://coursera.org/verify/specialization/5JGWK7B7589G',
+    image: '/certs/stanford-ml.jpg',
     accent: 'automation',
     details: {
       ru: '3 курса: Supervised Machine Learning (Regression & Classification), Advanced Learning Algorithms, Unsupervised Learning, Recommenders & RL.',
@@ -944,6 +949,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: { ru: '25 янв 2025', en: 'Jan 25, 2025', kz: '25 қаң 2025' },
     credentialId: 'W9EAPR628Y42',
     verifyUrl: 'https://coursera.org/verify/professional-cert/W9EAPR628Y42',
+    image: '/certs/ibm-ml.jpg',
     accent: 'automation',
     details: {
       ru: '6 курсов: EDA for ML, Supervised Regression & Classification, Unsupervised ML, Deep Learning & RL, Machine Learning Capstone.',
@@ -989,6 +995,7 @@ export const CERTIFICATES: CertificateItem[] = [
     },
     date: { ru: '4 ноя 2024', en: 'Nov 4, 2024', kz: '4 қар 2024' },
     credentialId: 'AITU-CCNA-SRWE-2024',
+    image: '/certs/ccna-srwe.jpg',
     accent: 'defense',
     details: {
       ru: 'Курс Cisco Networking Academy на базе Astana IT University (коммутация, маршрутизация, VLAN, беспроводные сети; преподаватель Balzhan Azibek).',

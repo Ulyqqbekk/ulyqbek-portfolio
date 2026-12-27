@@ -310,7 +310,7 @@ export function CertificateModal({
             <img
               src={item.image}
               alt={item.title[lang]}
-              className="max-h-72 w-full object-contain"
+              className="max-h-[55vh] w-full bg-white object-contain"
             />
           </div>
         ) : (
