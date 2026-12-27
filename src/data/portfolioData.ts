@@ -421,18 +421,21 @@ export const EXPERIENCE: ExperienceItem[] = [
         bullets: {
           ru: [
             'Поддержка и тюнинг распределённой инфраструктуры Splunk Enterprise Security (Heavy Forwarders, кластер индексаторов, маршрутизация логов).',
+            'Эксплуатация и настройка Wazuh SIEM/XDR: менеджер, индексатор, дашборд, агенты, кастомные правила/декодеры, FIM, SCA и контроль поступления алертов.',
             'Разработка и оптимизация корреляционных правил по MITRE ATT&CK, снижение ложных срабатываний и нагрузки на планировщик.',
             'Интеграция и автоматизация процессов триажа и реагирования (RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS, Python).',
             'Контроль покрытия источниками логов (Linux, Kubernetes, Cloud Audit, FortiGate, Teleport) и аудит безопасности инфраструктуры.',
           ],
           en: [
             'Operating and tuning distributed Splunk Enterprise Security infrastructure (Heavy Forwarders, indexer cluster, contour log routing).',
+            'Administering and tuning Wazuh SIEM/XDR: manager, indexer, dashboard, agents, custom rules/decoders, FIM, SCA, and alert ingestion health.',
             'Developing and optimizing MITRE ATT&CK correlation rules, reducing false positives and scheduler overhead.',
             'Automating alert triage and incident response workflows (RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS, Python).',
             'Monitoring log-source coverage across Linux, Kubernetes, Cloud Audit, FortiGate, and Teleport environments.',
           ],
           kz: [
             'Таратылған Splunk Enterprise Security инфрақұрылымын қолдау және баптау (Heavy Forwarders, индексатор кластері, лог маршруттау).',
+            'Wazuh SIEM/XDR жүйесін пайдалану және баптау: manager, indexer, dashboard, агенттер, кастомды ережелер/декодерлер, FIM, SCA және алерт түсуін бақылау.',
             'MITRE ATT&CK бойынша корреляция ережелерін әзірлеу және оңтайландыру, False Positive пен жүктемені азайту.',
             'Триаж бен инциденттерге әрекет ету процестерін автоматтандыру (RabbitMQ, Redis, Qdrant RAG, DFIR-IRIS, Python).',
             'Linux, Kubernetes, Cloud Audit, FortiGate және Teleport лог көздерінің қамтылуын бақылау.',
@@ -440,7 +443,7 @@ export const EXPERIENCE: ExperienceItem[] = [
         },
       },
     ],
-    stack: ['Splunk ES', 'ESCU', 'SPL', 'Python', 'DFIR-IRIS', 'FortiGate', 'Kubernetes', 'Teleport'],
+    stack: ['Splunk ES', 'Wazuh', 'ESCU', 'SPL', 'Python', 'DFIR-IRIS', 'FortiGate', 'Kubernetes', 'Teleport'],
   },
   {
     id: 'enterprise-soc',
