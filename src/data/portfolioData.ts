@@ -851,7 +851,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     accent: 'defense',
     items: [
       { name: 'Splunk ES / SPL', level: 95, note: 'Correlation, RBA, Tuning' },
-      { name: 'ESCU / Sigma', level: 88, note: 'MITRE ATT&CK Mapping' },
+      { name: 'ESCU Rules', level: 88, note: 'MITRE ATT&CK Mapping' },
       { name: 'Wazuh XDR', level: 82, note: 'Decoders, Rules, FIM' },
       { name: 'Log Pipelines', level: 92, note: 'HF, UF, rsyslog, routing' },
     ],
